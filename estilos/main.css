@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap');
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(ellipse at center, #23243a 0%, #0d0d1a 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Montserrat', Arial, sans-serif;
+}
+
+h2 {
+    color: #00ffe7;
+    margin-top: 40px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #00ffe7, 0 0 20px #23243a;
+}
+
+#juego {
+    background: rgba(30, 32, 60, 0.95);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px 0 #000a;
+    padding: 40px 30px 30px 30px;
+    margin-top: 30px;
+    max-width: 350px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+p, h3 {
+    margin: 12px 0;
+}
+
+#info {
+    color: #fff;
+    font-size: 1.1em;
+    margin-bottom: 18px;
+    text-align: center; /* <-- Añade esta línea para centrar el texto */
+}
+
+#impostor {
+    color: #ff3c6f;
+    font-size: 1.2em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px #ff3c6f88;
+}
+
+#palabra {
+    font-size: 2em;
+    color: #00ffe7;
+    margin: 22px 0 10px 0;
+    letter-spacing: 3px;
+    text-shadow: 0 0 8px #00ffe788;
+}
+
+button {
+    background: linear-gradient(90deg, #ff3c6f 0%, #00ffe7 100%);
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    margin: 10px 0;
+    border-radius: 10px;
+    font-size: 1.1em;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #0005;
+    transition: transform 0.1s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 4px 16px #00ffe788;
+    background: linear-gradient(90deg, #00ffe7 0%, #ff3c6f 100%);
+}

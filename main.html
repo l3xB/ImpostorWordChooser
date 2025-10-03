@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Juego Impostor</title>
+    <link rel="stylesheet" href="estilos/main.css">
+</head>
+<body>
+    <h2>Juego Impostor</h2>
+    <div id="juego" style="display:none;">
+        <p id="info"></p>
+        <h3 id="impostor" style="color:red;"></h3>
+        <button id="verPalabra" style="display:none;">Ver mi palabra</button>
+        <button id="ocultarPalabra" style="display:none;">Ocultar mi palabra</button>
+        <p id="palabra"></p>
+    </div>
+
+    <script>
+        let palabras = [];
+        let jugadorActual = 0;
+        let totalJugadores = 0;
+        let impostorIndex = 0;
+        let palabraComun = "";
+        let palabraImpostor = "";
+
+        // Verifica si la palabra parece estar en español (solo letras, tildes, ñ, mínimo 2 caracteres)
+        function esPalabraEspanol(palabra) {
+            return /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ]{2,}$/.test(palabra);
+        }
+
+        async function obtenerPalabra() {
+            const url = "https://random-word-api.herokuapp.com/word?lang=es";
+            const response = await fetch(url);
+            const data = await response.json();
+            return data[0] || "No se encontró palabra";
+        }
+
+        async function obtenerPalabraEspanol() {
+            let palabra;
+            do {
+                palabra = await obtenerPalabra();
+            } while (!esPalabraEspanol(palabra));
+            return palabra;
+        }
+
+        window.onload = async function() {
+            totalJugadores = parseInt(localStorage.getItem('numJugadores'));
+            if (isNaN(totalJugadores) || totalJugadores < 3) {
+                alert("Número de jugadores no válido. Regresa al inicio.");
+                window.location.href = "inicio.html";
+                return;
+            }
+            palabraComun = await obtenerPalabraEspanol();
+            do {
+                palabraImpostor = await obtenerPalabraEspanol();
+            } while (palabraImpostor === palabraComun);
+
+            palabras = Array(totalJugadores).fill(palabraComun);
+            impostorIndex = Math.floor(Math.random() * totalJugadores);
+            palabras[impostorIndex] = palabraImpostor;
+
+            jugadorActual = 0;
+            document.getElementById('juego').style.display = '';
+            document.getElementById('info').textContent = `Jugador ${jugadorActual + 1}, haz clic en "Ver mi palabra".`;
+            document.getElementById('palabra').textContent = '';
+            document.getElementById('impostor').textContent = '';
+            document.getElementById('verPalabra').style.display = '';
+            document.getElementById('ocultarPalabra').style.display = 'none';
+        };
+
+        document.getElementById('verPalabra').onclick = function() {
+            document.getElementById('palabra').textContent = palabras[jugadorActual];
+            document.getElementById('info').textContent = `Jugador ${jugadorActual + 1}`;
+            if (jugadorActual === impostorIndex) {
+                document.getElementById('impostor').textContent = "¡Tú eres el impostor!";
+            } else {
+                document.getElementById('impostor').textContent = "";
+            }
+            document.getElementById('verPalabra').style.display = 'none';
+            document.getElementById('ocultarPalabra').style.display = '';
+        };
+
+        document.getElementById('ocultarPalabra').onclick = function() {
+            document.getElementById('palabra').textContent = '';
+            document.getElementById('impostor').textContent = '';
+            jugadorActual++;
+            if (jugadorActual < totalJugadores) {
+                document.getElementById('info').textContent = `Jugador ${jugadorActual + 1}, haz clic en "Ver mi palabra".`;
+                document.getElementById('verPalabra').style.display = '';
+                document.getElementById('ocultarPalabra').style.display = 'none';
+            } else {
+                document.getElementById('info').textContent = "¡Todos han visto su palabra!";
+                document.getElementById('verPalabra').style.display = 'none';
+                document.getElementById('ocultarPalabra').style.display = 'none';
+            }
+        };
+    </script>
+</body>
+</html>
